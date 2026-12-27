@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platformă AI pentru automatizarea codului</title>
+  <meta name="description" content="Automatizează sarcini repetitive în cod cu AI: generare de cod, teste, documentație și refactorizare." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <div>
+        <h1>Platformă AI pentru automatizarea codului</h1>
+        <p>Generare cod · Teste · Documentație · Refactorizare</p>
+      </div>
+    </div>
+    <span id="keyStatus" class="key-status" title="Starea cheii API de pe server"></span>
+  </header>
+
+  <div id="keyWarning" class="key-warning" hidden>
+    Cheia API nu e setată pe server. Copiază <code>.env.example</code> ca <code>.env</code>,
+    completează <code>OPENAI_API_KEY</code> și repornește serverul cu <code>npm start</code>.
+    Detalii în <code>README.md</code>.
+  </div>
+
+  <main class="layout">
+    <section class="workspace" aria-label="Spațiu de lucru">
+      <div class="tasks" role="tablist" aria-label="Tipul sarcinii">
+        <button type="button" class="task-btn active" data-task="generare" role="tab" aria-selected="true">Generare cod</button>
+        <button type="button" class="task-btn" data-task="teste" role="tab" aria-selected="false">Teste</button>
+        <button type="button" class="task-btn" data-task="documentatie" role="tab" aria-selected="false">Documentație</button>
+        <button type="button" class="task-btn" data-task="refactorizare" role="tab" aria-selected="false">Refactorizare</button>
+      </div>
+
+      <div class="controls">
+        <label class="field">
+          <span>Limbaj</span>
+          <select id="language"></select>
+        </label>
+        <label class="field" id="optionField">
+          <span id="optionLabel">Opțiune</span>
+          <select id="option"></select>
+        </label>
+        <fieldset class="field mode-field">
+          <legend>Mod</legend>
+          <div class="mode-toggle">
+            <label><input type="radio" name="mode" value="rapid" checked /> Rapid</label>
+            <label><input type="radio" name="mode" value="complet" /> Complet</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <label class="field">
+        <span id="inputLabel">Descrie ce cod vrei să genereze AI-ul</span>
+        <textarea id="input" rows="9" spellcheck="false"
+          placeholder="Ex.: o funcție care validează un email și întoarce true/false"></textarea>
+      </label>
+
+      <label class="field">
+        <span>Context suplimentar (opțional)</span>
+        <textarea id="context" rows="3" spellcheck="false"
+          placeholder="Ex.: proiect Node.js, fără librării externe, stil funcțional"></textarea>
+      </label>
+
+      <div class="examples">
+        <span>Exemple de pornire:</span>
+        <span id="exampleButtons"></span>
+      </div>
+
+      <div class="run-row">
+        <button type="button" id="runBtn" class="run-btn">Rulează cu AI</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+
+      <section id="result" class="result" hidden aria-label="Rezultat">
+        <div class="result-head">
+          <h2 id="resultTitle">Rezultat</h2>
+          <span id="resultMeta" class="result-meta"></span>
+        </div>
+        <div id="cacheBanner" class="cache-banner" hidden>
+          Rezultat luat instant din istoric (aceeași cerere).
+          <button type="button" id="regenerateBtn" class="link-btn">Generează din nou cu AI</button>
+        </div>
+        <pre class="code-box"><code id="resultCode"></code></pre>
+        <p id="resultExplanation" class="explanation"></p>
+        <ul id="resultNotes" class="notes"></ul>
+        <div class="result-actions">
+          <button type="button" id="copyBtn">Copiază codul</button>
+          <button type="button" id="downloadBtn">Descarcă fișierul</button>
+        </div>
+        <div class="chain">
+          <span>Continuă cu:</span>
+          <button type="button" data-chain="teste">Teste pentru acest cod</button>
+          <button type="button" data-chain="documentatie">Documentație</button>
+          <button type="button" data-chain="refactorizare">Refactorizare</button>
+          <button type="button" data-chain="generare">Generare nouă pornind de aici</button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="history" aria-label="Istoric">
+      <h2>Istoric</h2>
+      <input type="search" id="historySearch" placeholder="Caută în istoric…" aria-label="Caută în istoric" />
+      <select id="historyFilter" aria-label="Filtrează istoricul">
+        <option value="toate">Toate sarcinile</option>
+        <option value="generare">Generare cod</option>
+        <option value="teste">Teste</option>
+        <option value="documentatie">Documentație</option>
+        <option value="refactorizare">Refactorizare</option>
+        <option value="favorite">Doar favorite</option>
+      </select>
+      <p id="historyEmpty" class="history-empty">Nicio sarcină încă. Rulează prima sarcină și apare aici.</p>
+      <ul id="historyList" class="history-list"></ul>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    Istoricul se salvează doar în browserul tău (localStorage). Cheia API rămâne pe server.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
