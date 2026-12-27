@@ -328,7 +328,7 @@ const server = http.createServer((req, res) => {
   return res.end('Metodă nepermisă.');
 });
 
-server.listen(PORT, () => {
+server.listen(process.env.PORT,"0.0.0.0", () => {
   console.log(`Platforma AI pentru cod rulează la http://localhost:${PORT}`);
   if (!API_KEY) {
     console.log('Atenție: OPENAI_API_KEY nu e setată. Copiază .env.example ca .env și completează cheia, apoi repornește.');
