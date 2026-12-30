@@ -1,0 +1,1 @@
+{"description":"Platformă AI pentru automatizarea sarcinilor repetitive în cod: generare, teste, documentație și refactorizare.","engines":{"node":">=18"},"name":"platforma-ai-cod","private":true,"scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
